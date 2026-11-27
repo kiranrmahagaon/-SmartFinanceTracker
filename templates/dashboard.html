@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | SmartFinance</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+    <aside class="sidebar">
+
+        <h2>SmartFinance</h2>
+
+        <nav>
+            <a href="{{ url_for('dashboard') }}" class="active">Dashboard</a>
+            <a href="{{ url_for('income') }}">Income</a>
+            <a href="{{ url_for('expenses') }}">Expenses</a>
+            <a href="{{ url_for('reports') }}">Reports</a>
+            <a href="{{ url_for('budget') }}">Budget</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </nav>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="dashboard-header">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome back, {{ name }}!</p>
+            </div>
+
+            <div class="profile">
+                {{ name }}
+            </div>
+
+        </header>
+
+        <section class="summary-cards">
+
+            <div class="summary-card">
+                <p>Total Balance</p>
+                <h2>₹{{ "%.2f"|format(balance) }}</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Total Income</p>
+                <h2>₹{{ "%.2f"|format(total_income) }}</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Total Expenses</p>
+                <h2>₹{{ "%.2f"|format(total_expenses) }}</h2>
+            </div>
+
+            <div class="summary-card">
+                <p>Total Budget</p>
+                <h2>₹{{ "%.2f"|format(total_budget) }}</h2>
+            </div>
+
+        </section>
+
+        <section class="transactions">
+
+            <h2>Recent Transactions</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Type</th>
+                        <th>Date</th>
+                        <th>Amount</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for item in transactions %}
+
+                    <tr>
+                        <td>{{ item.description }}</td>
+                        <td>{{ item.type }}</td>
+                        <td>{{ item.transaction_date }}</td>
+                        <td>₹{{ "%.2f"|format(item.amount) }}</td>
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="4">No transactions available yet.</td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

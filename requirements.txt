@@ -1,0 +1,7 @@
+Flask
+Flask-Bcrypt
+mysql-connector-python
+python-dotenv
+reportlab
+pandas
+matplotlib

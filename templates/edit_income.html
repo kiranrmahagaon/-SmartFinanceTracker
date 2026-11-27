@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Income - SmartFinance Tracker</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .edit-container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+
+        .edit-container input,
+        .edit-container textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .edit-container button {
+            background: #0d6efd;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="edit-container">
+
+    <a class="back-link" href="{{ url_for('income') }}">
+        ← Back to Income
+    </a>
+
+    <h1>Edit Income</h1>
+
+    <form method="POST">
+
+        <label>Income Source</label>
+
+        <input
+            type="text"
+            name="source"
+            value="{{ income.source }}"
+            required
+        >
+
+        <label>Amount (₹)</label>
+
+        <input
+            type="number"
+            name="amount"
+            step="0.01"
+            min="0.01"
+            value="{{ income.amount }}"
+            required
+        >
+
+        <label>Income Date</label>
+
+        <input
+            type="date"
+            name="income_date"
+            value="{{ income.income_date }}"
+            required
+        >
+
+        <label>Notes</label>
+
+        <textarea name="notes">{{ income.notes or '' }}</textarea>
+
+        <button type="submit">Update Income</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
